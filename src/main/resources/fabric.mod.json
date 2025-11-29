@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "compasstracker",
+  "version": "${version}",
+  "name": "Compass Tracker",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/compasstracker/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "net.garageagle.compasstracker.CompassTracker"
+    ]
+  },
+  "mixins": [
+    "compasstracker.mixins.json",
+    {
+      "config": "compasstracker.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
