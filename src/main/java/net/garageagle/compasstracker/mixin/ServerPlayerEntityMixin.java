@@ -16,7 +16,7 @@ public class ServerPlayerEntityMixin {
     @Inject(method = "teleportTo(Lnet/minecraft/world/TeleportTarget;)Lnet/minecraft/server/network/ServerPlayerEntity;", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerManager;sendCommandTree(Lnet/minecraft/server/network/ServerPlayerEntity;)V"))
     private void onMoveToWorld(TeleportTarget teleportTarget, CallbackInfoReturnable<ServerPlayerEntity> cir) {
         var player = (ServerPlayerEntity) (Object) this;
-        var originWorld = player.getServerWorld();
+        var originWorld = player.getEntityWorld();
         var destinationWorld = teleportTarget.world();
         BlockPos originPos = player.getBlockPos();
         BlockPos destinationPos = BlockPos.ofFloored(teleportTarget.position());

@@ -97,7 +97,7 @@ public class CompassTracker implements ModInitializer {
             for (int i = 0; i < players.size(); i++) {
                 PlayerEntity worldPlayer = players.get(i);
                 gui.setSlot(i, new GuiElementBuilder(Items.PLAYER_HEAD)
-                        .setSkullOwner(new GameProfile(worldPlayer.getUuid(), worldPlayer.getName().getString()), worldPlayer.getServer())
+                        .setSkullOwner(new GameProfile(worldPlayer.getUuid(), worldPlayer.getName().getString()), worldPlayer.getEntityWorld().getServer())
                         .setName(Text.literal(worldPlayer.getDisplayName().getString()))
                         .addLoreLine(Text.literal("Click to track %s".formatted(worldPlayer.getName().getString())).withColor(Colors.PURPLE))
                         .setCallback((index, clickType, actionType) -> {
@@ -134,15 +134,15 @@ public class CompassTracker implements ModInitializer {
 
         BlockPos trackedPlayerPos;
 
-        var differentDimension = trackedPlayer.getWorld().getDimension() != sourcePlayer.getWorld().getDimension();
+        var differentDimension = trackedPlayer.getEntityWorld().getDimension() != sourcePlayer.getEntityWorld().getDimension();
 
         if (differentDimension) {
             if (playerTrackInfo.containsKey(trackedPlayer.getUuid())) {
                 BlockPos lastKnownPos = null;
-                if (sourcePlayer.getWorld().getDimensionEntry().matchesId(Identifier.of("minecraft:overworld"))) {
+                if (sourcePlayer.getEntityWorld().getDimensionEntry().matchesId(Identifier.of("minecraft:overworld"))) {
                     lastKnownPos = playerTrackInfo.get(trackedPlayer.getUuid()).lastOverworldPos;
 //                    LOGGER.info("Source player in overworld, returning last overworld position %s".formatted(lastKnownPos));
-                } else if (sourcePlayer.getWorld().getDimensionEntry().matchesId(Identifier.of("minecraft:the_nether"))) {
+                } else if (sourcePlayer.getEntityWorld().getDimensionEntry().matchesId(Identifier.of("minecraft:the_nether"))) {
                     lastKnownPos = playerTrackInfo.get(trackedPlayer.getUuid()).lastNetherPos;
 //                    LOGGER.info("Source player in nether, returning last nether position %s".formatted(lastKnownPos));
                 }
@@ -162,7 +162,7 @@ public class CompassTracker implements ModInitializer {
         }
 
 
-        var position = new GlobalPos(sourcePlayer.getWorld().getRegistryKey(), trackedPlayerPos);
+        var position = new GlobalPos(sourcePlayer.getEntityWorld().getRegistryKey(), trackedPlayerPos);
         tracker.set(DataComponentTypes.LODESTONE_TRACKER, new LodestoneTrackerComponent(Optional.of(position), false));
 
         return ActionResult.CONSUME;

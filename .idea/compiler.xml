@@ -3,11 +3,4 @@
   <component name="CompilerConfiguration">
     <bytecodeTargetLevel target="21" />
   </component>
-  <component name="JavacSettings">
-    <option name="ADDITIONAL_OPTIONS_STRING" value="-AoutRefMapFile=C:\Users\Main\IdeaProjects\CompassTracker\build\classes\java\client\client-CompassTracker-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Users\Main\IdeaProjects\CompassTracker\build\loom-cache\mixin-map-net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2.client.tiny -AinMapFileNamedIntermediary=C:\Users\Main\.gradle\caches\fabric-loom\1.21.5\net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2\mappings.tiny" />
-    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="CompassTracker.main" options="-AoutRefMapFile=C:\Users\Main\IdeaProjects\CompassTracker\build\classes\java\main\CompassTracker-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Users\Main\IdeaProjects\CompassTracker\build\loom-cache\mixin-map-net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2.main.tiny -AinMapFileNamedIntermediary=C:\Users\Main\.gradle\caches\fabric-loom\1.21.5\net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2\mappings.tiny" />
-      <module name="CompassTracker.test" options="-AoutRefMapFile=C:\Users\Main\IdeaProjects\CompassTracker\build\classes\java\test\test-CompassTracker-refmap.json -AdefaultObfuscationEnv=named:intermediary -Aquiet=true -AoutMapFileNamedIntermediary=C:\Users\Main\IdeaProjects\CompassTracker\build\loom-cache\mixin-map-net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2.test.tiny -AinMapFileNamedIntermediary=C:\Users\Main\.gradle\caches\fabric-loom\1.21.5\net.fabricmc.yarn.1_21_5.1.21.5+build.1-v2\mappings.tiny" />
-    </option>
-  </component>
 </project>
